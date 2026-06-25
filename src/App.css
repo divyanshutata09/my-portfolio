@@ -1,0 +1,75 @@
+.app-workspace-shell {
+  background-color: #070b13;
+  min-height: 100vh;
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Global Fixed Navbar Execution */
+.global-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 3rem;
+  background: rgba(11, 15, 25, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  cursor: pointer;
+  color: #fff;
+}
+
+.brand-dot { color: #3b82f6; }
+
+.nav-navigation-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-item-tab {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+  position: relative;
+}
+
+.nav-item-tab:hover { color: #fff; }
+
+.nav-item-tab.active-tab {
+  color: #3b82f6;
+}
+
+/* Base line slide decorator indicator for selected layouts */
+.nav-item-tab.active-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 2px;
+  background-color: #3b82f6;
+  border-radius: 99px;
+}
+
+.view-render-envelope {
+  min-height: calc(100vh - 70px);
+}
+
+@media (max-width: 768px) {
+  .global-navbar { padding: 1rem 1.5rem; }
+  .nav-navigation-links { gap: 0.5rem; }
+}

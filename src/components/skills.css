@@ -1,0 +1,261 @@
+/* STREAMING_CHUNK:Defining CSS variables and layout... */
+:root {
+  /* Architectural Space Variables */
+  --sys-bg-dark: #05070f;
+  --sys-card-bg: rgba(10, 15, 30, 0.45);
+  --sys-card-border: rgba(255, 255, 255, 0.05);
+  --sys-card-border-glow: rgba(59, 130, 246, 0.2);
+  
+  /* Precision Typography Engine Tokens */
+  --sys-text-bright: #f8fafc;
+  --sys-text-muted: #64748b;
+  --physics-spring: cubic-bezier(0.2, 1, 0.2, 1);
+}
+
+.skills-section-container {
+  background-color: var(--sys-bg-dark);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.005) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.005) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center top;
+  color: var(--sys-text-bright);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  padding: 8rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient subtle background glow */
+.skills-ambient-glow {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.07) 0%, rgba(59, 130, 246, 0.01) 50%, transparent 70%);
+  filter: blur(60px);
+  top: 50%;
+  right: -10%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: atmospheric-drift 30s infinite alternate ease-in-out;
+}
+
+.skills-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* STREAMING_CHUNK:Styling the headers and typography... */
+.skills-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  animation: reveal-fade-down 1s var(--physics-spring) both;
+}
+
+.skills-pre-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #a855f7;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  background: linear-gradient(90deg, #a855f7, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.skills-main-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(to bottom, #ffffff 40%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 1.25rem 0;
+}
+
+.skills-subtitle {
+  color: var(--sys-text-muted);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* STREAMING_CHUNK:Configuring the CSS Grid and Cards... */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  perspective: 1200px; /* Prepares spatial structural envelope for 3D card layout entries */
+}
+
+.skill-domain-card {
+  background: var(--sys-card-bg);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--sys-card-border);
+  border-radius: 24px;
+  padding: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5);
+  
+  /* Prevent text sub-pixel blur during hardware accelerated transitions */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  
+  /* Structural Staggered Entrance Pipeline Trigger */
+  animation: reveal-fade-up-3d 0.8s var(--physics-spring) both;
+}
+
+/* Automatic stagger sequencing delay engine */
+.skill-domain-card:nth-child(1) { animation-delay: 0.15s; }
+.skill-domain-card:nth-child(2) { animation-delay: 0.25s; }
+.skill-domain-card:nth-child(3) { animation-delay: 0.35s; }
+.skill-domain-card:nth-child(4) { animation-delay: 0.45s; }
+.skill-domain-card:nth-child(5) { animation-delay: 0.55s; }
+
+.skill-domain-card:hover {
+  transform: translateY(-6px) scale(1.01) rotateX(1deg);
+  border-color: var(--domain-accent);
+  box-shadow: 
+    0 30px 60px -12px rgba(0, 0, 0, 0.65), 
+    0 0 40px -10px var(--domain-accent);
+}
+
+.domain-header-flex {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.domain-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--domain-accent);
+  flex-shrink: 0;
+  transition: transform 0.5s var(--physics-spring), border-color 0.4s ease;
+}
+
+.skill-domain-card:hover .domain-icon-wrapper {
+  transform: scale(1.1) rotate(4deg);
+  border-color: var(--domain-accent);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.domain-icon {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.domain-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--sys-text-bright);
+  margin: 0;
+}
+
+.domain-description {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-bottom: 2.25rem;
+  flex-grow: 1;
+}
+
+/* STREAMING_CHUNK:Styling the skill pill badges... */
+.domain-badges-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.skill-badge-pill {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  padding: 0.45rem 1rem;
+  border-radius: 10px; /* Modern structural chip curvature */
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: 
+    background-color 0.4s var(--physics-spring),
+    border-color 0.4s var(--physics-spring),
+    color 0.3s var(--physics-spring),
+    transform 0.4s var(--physics-spring);
+}
+
+/* Dynamic matrix tracking behavior on element isolation hover */
+.skill-domain-card:hover .skill-badge-pill:hover {
+  background: var(--domain-accent);
+  border-color: var(--domain-accent);
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 16px -4px var(--domain-accent);
+}
+
+/* ==========================================================================
+   ANIMATION KEYFRAME PIPELINES
+   ========================================================================== */
+@keyframes atmospheric-drift {
+  0% { transform: translateY(-50%) translate(0, 0) scale(1); }
+  100% { transform: translateY(-50%) translate(-3%, 2%) scale(1.05); }
+}
+
+@keyframes reveal-fade-down {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-fade-up-3d {
+  from { 
+    opacity: 0; 
+    transform: translateY(40px) rotateX(-10deg);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+/* STREAMING_CHUNK:Responsive Design overrides... */
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .skills-section-container {
+    padding: 6rem 1.25rem;
+  }
+
+  .skills-main-title {
+    font-size: 2.5rem;
+  }
+
+  .skill-domain-card {
+    padding: 2rem 1.5rem;
+    animation-delay: 0s !important; /* Terminates staggered entry timeline blocks on tiny panels */
+  }
+}

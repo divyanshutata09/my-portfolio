@@ -1,0 +1,141 @@
+/* ==========================================================================
+   THE SECTION MAIN CONTAINER STAGE
+   ========================================================================== */
+.connect-section {
+  padding: 100px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient cosmic dust backdrop layer specifically focused behind the social area */
+.connect-section::before {
+  content: '';
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(244, 63, 94, 0.02) 70%, transparent 100%);
+  filter: blur(60px);
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.connect-section h2 {
+  position: relative;
+  z-index: 1;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  background: linear-gradient(to bottom, #ffffff 60%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text; /* Fixes gradient masking on older/mobile browsers */
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================================
+   SOCIAL CARD BINDING MATRIX (Flex Grid Setup)
+   ========================================================================== */
+.link-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px; 
+  margin-top: 48px;
+  perspective: 1000px; /* Prepares structural space for subtle 3D tilt behaviors */
+}
+
+/* ==========================================================================
+   INTERACTIVE ANCHOR LINK BUTTON DESIGN CHIPS
+   ========================================================================== */
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;  
+  background-color: rgba(10, 15, 30, 0.45);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 16px 32px; 
+  border-radius: 16px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  
+  /* Keeps layout crisp during complex hardware-accelerated animations */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  
+  /* Leverages high-fidelity spring transition curve instead of linear timing */
+  transition: 
+    background-color 0.5s cubic-bezier(0.2, 1, 0.2, 1),
+    color 0.4s cubic-bezier(0.2, 1, 0.2, 1),
+    border-color 0.5s cubic-bezier(0.2, 1, 0.2, 1),
+    transform 0.5s cubic-bezier(0.2, 1, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.2, 1, 0.2, 1);
+}
+
+/* Internal SVG Icon frame alignment optimization */
+.icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;  
+  transition: transform 0.4s cubic-bezier(0.2, 1, 0.2, 1);
+}
+
+/* ==========================================================================
+   THE HIGH-FIDELITY HOVER TRANSITION SYSTEM
+   ========================================================================== */
+.link-btn:hover {
+  background-color: #ffffff;
+  color: #05070f; 
+  border-color: #ffffff;
+  transform: translateY(-6px) scale(1.02);
+  
+  /* Premium crisp spatial elevation shadow block */
+  box-shadow: 
+    0 20px 35px -10px rgba(0, 0, 0, 0.5),
+    0 12px 24px -8px rgba(255, 255, 255, 0.25);
+}
+
+/* Kinetic reaction targeting the vector icon inside the button upon card attention */
+.link-btn:hover .icon-wrapper {
+  transform: scale(1.15) rotate(-4deg);
+}
+
+/* ==========================================================================
+   MOBILE LAYOUT MEDIA BREAK DETAILS
+   ========================================================================== */
+@media (max-width: 640px) {
+  .connect-section {
+    padding: 70px 16px;
+  }
+  
+  .connect-section h2 {
+    font-size: 2rem;
+  }
+  
+  .link-container {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 340px;
+    margin: 36px auto 0 auto;
+    gap: 16px;
+  }
+  
+  .link-btn {
+    width: 100%; /* Guarantees complete card stretch across modern flex engines */
+    box-sizing: border-box; /* Prevents padding overflow from breaking the width boundary */
+    justify-content: center;
+    padding: 15px 24px;
+  }
+}

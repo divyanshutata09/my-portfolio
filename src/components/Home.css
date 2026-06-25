@@ -1,0 +1,417 @@
+:root {
+  /* Architectural Deep Space Matrix */
+  --bg-dark-primary: #03050a;
+  --bg-dark-secondary: rgba(8, 12, 24, 0.4);
+  --text-main: #f8fafc;
+  --text-muted: #475569;
+  --text-bright-glow: #f1f5f9;
+  
+  /* Quantum Laser Accents */
+  --accent-glow: #2563eb;
+  --accent-glow-rgb: 37, 99, 235;
+  --accent-gradient: linear-gradient(135deg, #60a5fa 0%, #3b82f6 40%, #1d4ed8 100%);
+  --accent-cyber-pink: #f43f5e;
+  --accent-emerald: #10b981;
+  
+  /* Microphysics Engine Tokens */
+  --card-border: rgba(255, 255, 255, 0.03);
+  --card-border-glow: rgba(59, 130, 246, 0.3);
+  --font-stack: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --physics-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. HERO MAIN STAGE */
+.hero-container {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-dark-primary);
+  /* Laser grid configuration with sub-pixel dot synthesis */
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.005) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.005) 1px, transparent 1px);
+  background-size: 40px 40px, 80px 80px, 80px 80px;
+  background-position: center center;
+  color: var(--text-main);
+  font-family: var(--font-stack);
+  padding: 6rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 2. DYNAMIC AMBIENT FIELD GENERATOR */
+.hero-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(244, 63, 94, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ambient-blur-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(var(--accent-glow-rgb), 0.18) 0%, rgba(99, 102, 241, 0.05) 40%, transparent 70%);
+  filter: blur(100px);
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: cosmic-drift 24s infinite alternate ease-in-out;
+}
+
+/* 3. GLASSMORPHIC QUANTUM CARD FRAME */
+.hero-card {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-dark-secondary);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid var(--card-border);
+  border-radius: 40px;
+  padding: 4.5rem;
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  gap: 5rem;
+  align-items: center;
+  box-shadow: 
+    0 40px 80px -20px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0px rgba(255, 255, 255, 0.05);
+  
+  perspective: 1200px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: 
+    border-color 0.8s var(--physics-spring), 
+    box-shadow 0.8s var(--physics-spring), 
+    transform 0.8s var(--physics-spring);
+}
+
+.hero-card:hover {
+  transform: translateY(-8px) rotateX(1deg);
+  border-color: var(--card-border-glow);
+  box-shadow: 
+    0 60px 100px -25px rgba(0, 0, 0, 0.95),
+    0 0 80px -15px rgba(var(--accent-glow-rgb), 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Linear scanning line accent layer over top edge of card */
+.hero-card::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-glow-rgb), 0.4), transparent);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.hero-card:hover::after { opacity: 1; }
+
+/* 4. BIO-ORGANIC INTERACTIVE AVATAR assembly */
+.profile-image-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.profile-avatar {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 38% 62% 62% 38% / 41% 44% 56% 59%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.01);
+  padding: 8px;
+  box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.6);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: 
+    border-radius 1s var(--physics-spring), 
+    transform 0.8s var(--physics-spring), 
+    border-color 0.8s var(--physics-spring);
+}
+
+.hero-card:hover .profile-avatar {
+  transform: scale(1.06) rotate(2deg);
+  border-radius: 50%;
+  border-color: rgba(var(--accent-glow-rgb), 0.5);
+}
+
+/* 5. TELEMETRY SYSTEM STATE BADGE */
+.status-indicator-badge {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background: rgba(5, 7, 15, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--accent-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.5);
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-emerald);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--accent-emerald);
+  animation: telemetry-pulse 1.8s infinite ease-in-out;
+}
+
+/* 6. SYSTEM TYPOGRAPHY ENGINE */
+.hero-content-frame {
+  flex-grow: 1;
+  text-align: left;
+}
+
+.greeting-tagline {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: transparent;
+  background: linear-gradient(90deg, #60a5fa, var(--accent-cyber-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.display-name {
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0 0 0.75rem 0;
+  background: linear-gradient(to bottom, #ffffff 50%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.professional-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-bright-glow);
+  margin-bottom: 1.75rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.academic-institution, .geographic-location {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0.65rem 0;
+  transition: color 0.3s ease;
+}
+
+.academic-institution:hover, .geographic-location:hover {
+  color: #94a3b8;
+}
+
+.location-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: rgba(var(--accent-glow-rgb), 0.7);
+  transition: transform 0.4s var(--physics-spring), color 0.3s ease;
+}
+
+.geographic-location:hover .location-icon {
+  transform: translateY(-2px) scale(1.1);
+  color: var(--accent-cyber-pink);
+}
+
+.profile-brief-bio {
+  margin-top: 2rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #cbd5e1;
+  border-left: 2px solid rgba(var(--accent-glow-rgb), 0.2);
+  padding-left: 1.5rem;
+}
+
+/* 7. HIGH-FIDELITY INTERACTIVE BUTTONS */
+.action-button-group {
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.primary-cta-btn, .secondary-action-btn, .social-link-btn {
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0 2rem;
+  border-radius: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  height: 52px;
+  box-sizing: border-box;
+  transition: all 0.5s var(--physics-spring);
+}
+
+.primary-cta-btn {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 25px -6px rgba(37, 99, 235, 0.5);
+}
+
+.primary-cta-btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 40px -8px rgba(37, 99, 235, 0.6);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cta-arrow-icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.5s var(--physics-spring);
+}
+
+.primary-cta-btn:hover .cta-arrow-icon {
+  transform: translateX(5px) scale(1.15);
+}
+
+.secondary-action-btn {
+  background: rgba(255, 255, 255, 0.01);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+}
+
+.secondary-action-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-3px);
+}
+
+/* MAGNETIC SOCIAL VECTOR NODES */
+.social-link-btn {
+  background: rgba(255, 255, 255, 0.01);
+  color: #64748b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 0;
+  width: 52px;
+}
+
+.social-link-btn:hover {
+  background: #ffffff;
+  color: var(--bg-dark-primary);
+  border-color: #ffffff;
+  transform: translateY(-5px) scale(1.08);
+  box-shadow: 0 15px 30px -5px rgba(255, 255, 255, 0.1);
+}
+
+.social-svg-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.4s var(--physics-spring);
+}
+
+.social-link-btn:hover .social-svg-icon {
+  transform: scale(1.1);
+}
+
+/* 8. KINETIC PIPELINE ANIMATIONS */
+@keyframes cosmic-drift {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.18; }
+  50% { transform: translate(-47%, -53%) scale(1.08); opacity: 0.24; }
+  100% { transform: translate(-53%, -47%) scale(0.95); opacity: 0.18; }
+}
+
+@keyframes telemetry-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 6px rgba(16, 185, 129, 0.4); }
+  50% { transform: scale(1.25); opacity: 0.5; box-shadow: 0 0 16px rgba(16, 185, 129, 0.8); }
+}
+
+/* 9. RESPONSIVE LAYER ADAPTATION Matrix */
+@media (max-width: 968px) {
+  .hero-container {
+    padding: 4rem 1.5rem;
+  }
+
+  .hero-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 4rem 2rem;
+    gap: 3rem;
+    border-radius: 32px;
+  }
+  
+  .hero-content-frame {
+    text-align: center;
+  }
+  
+  .display-name {
+    font-size: 3rem;
+  }
+  
+  .profile-brief-bio {
+    border-left: none;
+    padding-left: 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1.75rem;
+  }
+  
+  .academic-institution, .geographic-location {
+    justify-content: center;
+  }
+  
+  .action-button-group {
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    gap: 1.25rem;
+  }
+  
+  .primary-cta-btn, .secondary-action-btn {
+    width: 100%;
+  }
+  
+  .social-link-btn-row-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    width: 100%;
+  }
+
+  .social-link-btn {
+    flex-grow: 1;
+    max-width: 64px;
+    height: 52px;
+  }
+}

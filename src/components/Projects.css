@@ -1,0 +1,414 @@
+/* STREAMING_CHUNK:Defining global design tokens... */
+:root {
+  /* Architectural Space Variables */
+  --sys-bg-dark: #05070f;
+  --sys-card-bg: rgba(10, 15, 30, 0.45);
+  --sys-card-border: rgba(255, 255, 255, 0.05);
+  --sys-card-border-glow: rgba(59, 130, 246, 0.2);
+  
+  /* Precision Typography Engine Tokens */
+  --sys-text-bright: #f8fafc;
+  --sys-text-muted: #64748b;
+  --sys-brand-blue: #3b82f6;
+  --sys-brand-blue-rgb: 59, 130, 246;
+  --physics-spring: cubic-bezier(0.2, 1, 0.2, 1);
+}
+
+/* STREAMING_CHUNK:Styling main container layout... */
+.projects-section-container {
+  background-color: var(--sys-bg-dark);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.005) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.005) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center top;
+  color: var(--sys-text-bright);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 8rem 2rem;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative Ambient Glow in the background */
+.projects-ambient-backplane {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle at center, rgba(var(--sys-brand-blue-rgb), 0.08) 0%, rgba(236, 72, 153, 0.01) 50%, transparent 70%);
+  filter: blur(60px);
+  top: 10%;
+  left: 5%;
+  pointer-events: none;
+  z-index: 0;
+  animation: cosmic-drift 25s infinite alternate ease-in-out;
+}
+
+.projects-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* STREAMING_CHUNK:Configuring portfolio headings... */
+.projects-header-group {
+  text-align: center;
+  margin-bottom: 5rem;
+  animation: reveal-fade 1s var(--physics-spring) both;
+}
+
+.projects-pre-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--sys-brand-blue);
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  background: linear-gradient(90deg, var(--sys-brand-blue), #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.projects-main-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(to bottom, #ffffff 40%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+/* STREAMING_CHUNK:Styling interactive pill tabs... */
+.filter-controller-track {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 4.5rem;
+  background: rgba(10, 15, 30, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--sys-card-border);
+  padding: 0.4rem;
+  border-radius: 100px;
+  max-width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+  animation: reveal-fade 1s var(--physics-spring) 0.15s both;
+}
+
+.filter-pill-trigger {
+  background: transparent;
+  border: none;
+  color: var(--sys-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.6rem 1.5rem;
+  border-radius: 100px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s var(--physics-spring);
+}
+
+.filter-pill-trigger:hover {
+  color: var(--sys-text-bright);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.filter-pill-trigger.active-state {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sys-text-bright);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Subtle particle pulse inside the active tab descriptor */
+.filter-pill-trigger.active-state::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  border: 1px solid rgba(var(--sys-brand-blue-rgb), 0.5);
+  animation: radar-ping 1.5s infinite ease-out;
+}
+
+/* STREAMING_CHUNK:Structuring multi-grid layouts... */
+.projects-grid-interface {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2.5rem;
+  perspective: 1200px; /* Activates 3D coordinate space layers for card items */
+}
+
+/* Grid layout calculations depending on card classification */
+.project-engineering-card {
+  grid-column: span 4;
+  background: var(--sys-card-bg);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--sys-card-border);
+  border-radius: 24px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5);
+  
+  /* Performance Guards: Forces system hardware acceleration layers */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, border-color, box-shadow;
+  
+  /* Structural Staggered Entrance Chain */
+  animation: reveal-fade-up-3d 0.8s var(--physics-spring) both;
+}
+
+/* Automatically staggers up to 4 project layout items automatically */
+.project-engineering-card:nth-child(1) { animation-delay: 0.2s; }
+.project-engineering-card:nth-child(2) { animation-delay: 0.3s; }
+.project-engineering-card:nth-child(3) { animation-delay: 0.4s; }
+.project-engineering-card:nth-child(4) { animation-delay: 0.5s; }
+
+/* Elevate Flagship items to fill larger card footprints */
+.project-engineering-card.flagship-class {
+  grid-column: span 6;
+  border-color: rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.5) 0%, rgba(10, 15, 30, 0.4) 100%);
+}
+
+.project-engineering-card:hover {
+  transform: translateY(-8px) scale(1.01) rotateX(2deg);
+  border-color: var(--sys-card-border-glow);
+  box-shadow: 
+    0 40px 70px -15px rgba(0, 0, 0, 0.7),
+    0 0 60px -10px rgba(var(--sys-brand-blue-rgb), 0.15);
+}
+
+/* STREAMING_CHUNK:Adding hover animations and glows... */
+.hover-glow-effect {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, var(--glow-color-var, rgba(59,130,246,0.12)) 0%, rgba(0,0,0,0) 70%);
+  top: -75px;
+  right: -75px;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: screen;
+  z-index: 0;
+  transition: opacity 0.5s var(--physics-spring), transform 0.6s var(--physics-spring);
+}
+
+.project-engineering-card:hover .hover-glow-effect {
+  opacity: 1;
+  transform: translate(-15px, 15px) scale(1.15); /* Tracking drift flare movement */
+}
+
+/* Card Meta Architecture */
+.card-top-assembly {
+  position: relative;
+  z-index: 1;
+}
+
+.card-icon-container {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sys-text-bright);
+  margin-bottom: 1.75rem;
+  background: var(--accent-gradient-var);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.5s var(--physics-spring);
+}
+
+.project-engineering-card:hover .card-icon-container {
+  transform: scale(1.1) rotate(4deg);
+}
+
+.sys-svg-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* STREAMING_CHUNK:Styling text typography components... */
+.project-card-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem 0;
+  color: var(--sys-text-bright);
+  line-height: 1.2;
+}
+
+.project-card-subtitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sys-brand-blue);
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+.project-card-description {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin-bottom: 2.25rem;
+}
+
+/* STREAMING_CHUNK:Formatting telemetry metrics blocks... */
+.telemetry-dashboard {
+  background: rgba(5, 7, 15, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  border-radius: 16px;
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.4s ease, transform 0.4s var(--physics-spring);
+}
+
+.project-engineering-card:hover .telemetry-dashboard {
+  border-color: rgba(var(--sys-brand-blue-rgb), 0.2);
+  transform: scale(1.02); /* Elastic physical expansion simulation */
+}
+
+.telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.telemetry-label {
+  color: var(--sys-text-muted);
+  font-weight: 500;
+}
+
+.telemetry-value {
+  color: var(--sys-text-bright);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* STREAMING_CHUNK:Configuring footer technology badges... */
+.card-bottom-assembly {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding-top: 1.75rem;
+}
+
+.badge-matrix-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.tech-matrix-badge {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--sys-text-muted);
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all 0.4s var(--physics-spring);
+}
+
+.project-engineering-card:hover .tech-matrix-badge {
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--sys-text-bright);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-3px); /* Fluid matrix badge pop lift */
+}
+
+/* ==========================================================================
+   ANIMATION KEYFRAME PIPELINES
+   ========================================================================== */
+@keyframes cosmic-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(4%, -3%) scale(1.05); }
+}
+
+@keyframes reveal-fade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-fade-up-3d {
+  from { 
+    opacity: 0; 
+    transform: translateY(40px) rotateX(-8deg); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) rotateX(0deg); 
+  }
+}
+
+@keyframes radar-ping {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+/* STREAMING_CHUNK:Finalizing media queries for responsiveness... */
+@media (max-width: 1024px) {
+  .project-engineering-card {
+    grid-column: span 6 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-section-container {
+    padding: 6rem 1.25rem;
+  }
+
+  .projects-main-title {
+    font-size: 2.5rem;
+  }
+
+  .projects-grid-interface {
+    gap: 1.5rem;
+  }
+
+  .project-engineering-card {
+    grid-column: span 12 !important;
+    padding: 2rem 1.5rem;
+    animation-delay: 0s !important; /* Terminates staggering entry matrices across viewport scaling lanes */
+  }
+
+  .filter-controller-track {
+    border-radius: 20px;
+    padding: 0.5rem;
+    gap: 0.25rem;
+  }
+
+  .filter-pill-trigger {
+    padding: 0.5rem 1.15rem;
+    font-size: 0.8rem;
+    flex-grow: 1;
+    text-align: center;
+  }
+}
